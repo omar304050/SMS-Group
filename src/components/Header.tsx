@@ -172,7 +172,7 @@ export function Header() {
             onClick={() => setOpen(false)}
           />
           <div className="menu-sheet fixed inset-x-0 top-[69px] bottom-0 z-30 overflow-y-auto bg-sand pb-8">
-            <nav className={`${container} pt-1`} aria-label="قائمة التنقل">
+            <nav className="mx-auto w-[min(34rem,calc(100%-2rem))] pt-1" aria-label="قائمة التنقل">
               <ul className="m-0 list-none p-0">
                 {links.map((link, index) => (
                   <li key={link.href} className="border-b border-line">
@@ -196,7 +196,7 @@ export function Header() {
               </ul>
             </nav>
 
-            <div className={container}>
+            <div className="mx-auto w-[min(34rem,calc(100%-2rem))]">
               <div className="mt-6 rounded-[18px] border border-line bg-card p-4">
                 <p className="text-[0.65rem] font-semibold tracking-[0.22em] text-bronze">تواصل مباشر</p>
                 <a
