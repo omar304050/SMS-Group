@@ -29,8 +29,20 @@ export function About() {
           <div className="flex flex-col gap-2 bg-[#f2ebe1] px-4 py-3.5 text-sm text-ink wide:flex-row wide:items-center wide:justify-between wide:px-5">
             <p>
               م. سعيد السعدني ·{" "}
-              <a className="font-semibold no-underline hover:text-bronze" href="https://wa.me/201152243404" target="_blank" rel="noreferrer">
+              <a
+                className="font-semibold no-underline hover:text-bronze"
+                href="tel:+201152243404"
+                dir="ltr"
+              >
                 01152243404
+              </a>{" "}
+              <a
+                className="text-xs text-muted no-underline hover:text-bronze"
+                href="https://wa.me/201152243404"
+                target="_blank"
+                rel="noreferrer"
+              >
+                (واتساب)
               </a>
             </p>
             <p className="font-medium">Your Space. Our Message.</p>

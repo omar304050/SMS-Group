@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react"
-import { btnPrimary, card, container, eyebrow, fieldControl, lede, title } from "../ui"
+import { btnGhost, btnPrimary, card, container, eyebrow, fieldControl, lede, title } from "../ui"
+
+const WHATSAPP = "201152243404"
 
 type FormState = {
   name: string
@@ -28,7 +30,19 @@ export function Contact() {
     if (values.name.trim().length < 2) next.name = "اكتب الاسم الثنائي على الأقل."
     if (!/^[\d+\s()-]{8,}$/.test(values.phone.trim())) next.phone = "اكتب رقم موبايل صحيح."
     setErrors(next)
-    if (Object.keys(next).length === 0) setSent(true)
+    if (Object.keys(next).length === 0) {
+      const message = [
+        "طلب زيارة معرض — موقع SMS",
+        `الاسم: ${values.name.trim()}`,
+        `الموبايل: ${values.phone.trim()}`,
+        `الغرفة: ${values.room}`,
+        values.note.trim() ? `ملاحظة: ${values.note.trim()}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n")
+      setSent(true)
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer")
+    }
   }
 
   return (
@@ -38,19 +52,31 @@ export function Contact() {
           <p className={eyebrow}>زيارة المعرض</p>
           <h2 className={title}>احجز معاد تشوف فيه القماش والخشب.</h2>
           <p className={lede}>
-            النموذج واجهة فقط: البيانات بتظهر هنا كتأكيد، ومش بتتبعت لخادم. اربطه بنظام الحجز لما المعرض يبقى جاهز.
+            اكتب اسمك ورقمك ونوع الغرفة، وهنفتحلك واتساب برسالة جاهزة فيها بياناتك. بنرد على نفس الرقم
+            ونثبّتلك ميعاد الزيارة.
           </p>
         </div>
 
         {sent ? (
           <div className={`${card} grid gap-3 p-4`} role="status">
-            <h3 className="text-base font-bold">تم تسجيل طلب الزيارة في المعاينة.</h3>
+            <h3 className="text-base font-bold">جهزنا طلب الزيارة.</h3>
             <p className="text-sm leading-[1.7] text-muted">
               {values.name.trim()} — {values.phone.trim()} · {values.room}
             </p>
+            <p className="text-sm leading-[1.7] text-muted">
+              لو واتساب مفتحش لوحده، اضغط على الزرار تحت وابعت الرسالة الجاهزة عشان نحجزلك الميعاد.
+            </p>
+            <a
+              className={btnPrimary}
+              href={`https://wa.me/${WHATSAPP}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              افتح واتساب
+            </a>
             <button
               type="button"
-              className={btnPrimary}
+              className={btnGhost}
               onClick={() => {
                 setSent(false)
                 setValues(empty)

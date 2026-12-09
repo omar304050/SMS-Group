@@ -118,7 +118,7 @@ export function Hero() {
               />
             </div>
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs text-cream/70">
+              <p className="text-xs text-cream/70" dir="ltr">
                 {String(index + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
               </p>
               <div className="flex gap-2">
@@ -142,14 +142,6 @@ export function Hero() {
         </div>
       </div>
 
-      <button
-        type="button"
-        className="fixed bottom-5 end-5 z-30 hidden min-h-9 cursor-pointer items-center gap-2 rounded-full border border-cream/30 bg-cream/95 px-3.5 text-xs font-semibold text-ink wide:inline-flex"
-        aria-label="English"
-      >
-        <GlobeIcon />
-        EN
-      </button>
     </section>
   )
 }
@@ -158,15 +150,6 @@ function ArrowIcon() {
   return (
     <svg className="size-4 rotate-180" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function GlobeIcon() {
-  return (
-    <svg className="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3Z" stroke="currentColor" strokeWidth="1.6" />
     </svg>
   )
 }

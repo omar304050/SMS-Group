@@ -9,7 +9,7 @@ export function Footer() {
         <Link className="inline-flex items-center no-underline" to="/#top">
           <img src={logo} alt="SM" className="block h-8 w-auto rounded-md object-contain" />
         </Link>
-        <nav className="flex gap-3" aria-label="روابط التذييل">
+        <nav className="flex flex-wrap gap-3" aria-label="روابط التذييل">
           <Link className="no-underline" to="/#collections">
             المجموعات
           </Link>
@@ -19,6 +19,9 @@ export function Footer() {
           <Link className="no-underline" to="/#contact">
             تواصل
           </Link>
+          <a className="no-underline" href="tel:+201152243404" dir="ltr">
+            01152243404
+          </a>
         </nav>
         <p className="text-muted max-wide:ms-0 wide:ms-auto">أثاث منزلي · {new Date().getFullYear()}</p>
       </div>
